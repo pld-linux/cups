@@ -66,7 +66,7 @@ diff -up cups-2.4.8/configure.ac.lspp cups-2.4.8/configure.ac
 +
  dnl See what languages are available and make sure we generate the localization
  dnl files as needed...
- INSTALL_LANGUAGES=""
+ LANGFILES=""
 diff -up cups-2.4.8/filter/common.c.lspp cups-2.4.8/filter/common.c
 --- cups-2.4.8/filter/common.c.lspp	2024-04-26 13:38:21.000000000 +0200
 +++ cups-2.4.8/filter/common.c	2024-05-14 13:15:22.457678901 +0200
@@ -1007,9 +1007,9 @@ diff -up cups-2.4.8/scheduler/ipp.c.lspp cups-2.4.8/scheduler/ipp.c
 +  }
 +#endif /* WITH_LSPP */
 +
-   job->dtype   = printer->type & (CUPS_PRINTER_CLASS | CUPS_PRINTER_REMOTE);
-   job->attrs   = con->request;
-   job->dirty   = 1;
+   if (ippGetBoolean(ippFindAttribute(con->request, "print-as-raster", IPP_TAG_BOOLEAN), 0))
+     job->print_as_raster = 1;
+ 
 @@ -1711,6 +1866,29 @@ add_job(cupsd_client_t  *con,		/* I - Cl
        ippSetString(job->attrs, &attr, 0, printer->job_sheets[0]);
        ippSetString(job->attrs, &attr, 1, printer->job_sheets[1]);
