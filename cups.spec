@@ -16,14 +16,14 @@
 Summary(pl.UTF-8):	Ogólny system druku dla Uniksa
 Summary(pt_BR.UTF-8):	Sistema Unix de Impressão
 Name:		cups
-Version:	2.4.18
+Version:	2.4.19
 Release:	1
 Epoch:		1
 License:	LGPL v2 (libraries), GPL v2 (the rest)
 Group:		Applications/Printing
 #Source0Download: https://github.com/OpenPrinting/cups/releases
 Source0:	https://github.com/OpenPrinting/cups/releases/download/v%{version}/cups-%{version}-source.tar.gz
-# Source0-md5:	2ad2597faf85aa1de278615ae0ac054a
+# Source0-md5:	06b7a3921812988cdb3198ff74ae381d
 Source1:	%{name}.init
 Source2:	%{name}.pamd
 Source3:	%{name}.logrotate
