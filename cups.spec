@@ -7,7 +7,7 @@
 %bcond_with	lspp		# audit and SELinux label support (lspp patch)
 %bcond_with	tcp_wrappers	# tcp_wrappers/libwrap support
 %bcond_without	static_libs	# static library
-%bcond_without	systemd		# systemd
+%bcond_without	systemd		# systemd services
 
 %if %{with dnssd}
 %undefine	with_avahi
@@ -82,8 +82,8 @@ BuildRequires:	snapd-glib-2-devel
 BuildRequires:	zlib-devel
 Requires(post,preun):	/sbin/chkconfig
 Requires(post,preun,postun):	systemd-units >= 38
-Requires:	%{name}-lib = %{epoch}:%{version}-%{release}
-Requires:	%{name}-ppdc = %{epoch}:%{version}-%{release}
+Requires:	%{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-ppdc%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	pam >= 0.77.3
 Requires:	rc-scripts
 Requires:	systemd-units >= 38
@@ -129,7 +129,7 @@ Summary:	USB backend for CUPS
 Summary(pl.UTF-8):	Backend USB dla CUPS-a
 License:	GPL v2
 Group:		Applications/Printing
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description backend-usb
 This package allow CUPS printing on USB printers.
@@ -142,7 +142,7 @@ Summary:	LPD compatibility support for CUPS print server
 Summary(pl.UTF-8):	Wsparcie dla LPD w serwerze wydruków CUPS
 License:	GPL v2
 Group:		Applications/Printing
-Requires:	%{name} = %{epoch}:%{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	rc-inetd
 
 %description lpd
@@ -156,7 +156,7 @@ Summary:	Common Unix Printing System - PPD manipulation utilities
 Summary(pl.UTF-8):	Narzędzia CUPS do operacji na plikach PPD
 License:	GPL v2
 Group:		Applications/Printing
-Requires:	%{name}-lib = %{epoch}:%{version}-%{release}
+Requires:	%{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description ppdc
 This package provides utilities to generate and manipulate PPD files.
@@ -170,7 +170,7 @@ Summary:	Common Unix Printing System Clients
 Summary(pl.UTF-8):	Aplikacje klienckie dla CUPS
 License:	GPL v2
 Group:		Applications/Printing
-Requires:	%{name}-lib = %{epoch}:%{version}-%{release}
+Requires:	%{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
 Provides:	printingclient
 Obsoletes:	printingclient
 
@@ -205,7 +205,7 @@ Summary(pl.UTF-8):	Biblioteki dla CUPS - obsługa formatów graficznych
 Summary(pt_BR.UTF-8):	Sistema Unix de Impressão - bibliotecas para uso em clientes cups
 License:	LGPL v2
 Group:		Libraries
-Requires:	%{name}-lib = %{epoch}:%{version}-%{release}
+Requires:	%{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	libcups1 < 1:2
 
 %description image-lib
@@ -223,11 +223,11 @@ Summary(pl.UTF-8):	Ogólny system druku dla Uniksa - pliki nagłówkowe
 Summary(pt_BR.UTF-8):	Sistema Unix de Impressão - ambiente de desenvolvimento
 License:	LGPL v2
 Group:		Development/Libraries
-Requires:	%{name}-image-lib = %{epoch}:%{version}-%{release}
-Requires:	%{name}-lib = %{epoch}:%{version}-%{release}
-%{?with_avahi:Requires:	avahi-devel}
-%{?with_gnutls:Requires: gnutls-devel}
-%{!?with_gnutls:Requires: openssl-devel}
+Requires:	%{name}-image-lib%{?_isa} = %{epoch}:%{version}-%{release}
+Requires:	%{name}-lib%{?_isa} = %{epoch}:%{version}-%{release}
+%{?with_avahi:Requires:	avahi-devel%{?_isa}}
+%{?with_gnutls:Requires:	gnutls-devel%{?_isa}}
+%{!?with_gnutls:Requires:	openssl-devel%{?_isa}}
 Obsoletes:	libcups1-devel < 1:2
 
 %description devel
@@ -247,7 +247,7 @@ Summary(pl.UTF-8):	Ogólny system druku dla Uniksa - biblioteki statyczne
 Summary(pt_BR.UTF-8):	Common Unix Printing System - bibliotecas estáticas
 License:	LGPL v2
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{epoch}:%{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description static
 Common Unix Printing System static libraries.
@@ -315,9 +315,9 @@ bibliotecas do CUPS.
 	--with-pkgconfpath=%{_pkgconfigdir} \
 	--with-printcap=/etc/printcap \
 	--with-dnssd=%{?with_avahi:avahi}%{?with_dnssd:mdnsresponder}%{!?with_avahi:%{!?with_dnssd:no}} \
+	--with-ondemand=%{?with_systemd:systemd}%{!?with_systemd:no} \
 	--with-optim=-Wno-format-y2k \
 	%{?with_systemd:--with-systemd=%{systemdunitdir}} \
-	--with-ondemand=%{?with_systemd:systemd}%{!?with_systemd:no} \
 	--with-tls=%{?with_gnutls:gnutls}%{!?with_gnutls:openssl}
 
 %{__make} %{?debug:OPTIONS="-DDEBUG"}
