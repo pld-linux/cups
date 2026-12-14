@@ -607,7 +607,6 @@ fi
 
 %files clients
 %defattr(644,root,root,755)
-%attr(644,root,lp) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/%{name}/client.conf
 %attr(755,root,root) %{_bindir}/cancel
 %{?with_avahi:%attr(755,root,root) %{_bindir}/ippfind}
 %attr(755,root,root) %{_bindir}/ipptool
@@ -639,7 +638,6 @@ fi
 %{_mandir}/man1/lpr.1*
 %{_mandir}/man1/lprm.1*
 %{_mandir}/man1/lpstat.1*
-%{_mandir}/man5/client.conf.5*
 %{_mandir}/man8/cupsaccept.8*
 %{_mandir}/man8/cupsenable.8*
 %{_mandir}/man8/cupsdisable.8*
@@ -652,6 +650,7 @@ fi
 %files lib
 %defattr(644,root,root,755)
 %dir %attr(755,root,lp) %{_sysconfdir}/%{name}
+%attr(644,root,lp) %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/%{name}/client.conf
 %{_libdir}/libcups.so.2
 %dir %{_datadir}/cups
 %lang(ca) %{_localedir}/ca/cups_ca.po
@@ -666,6 +665,7 @@ fi
 %lang(pt_BR) %{_localedir}/pt_BR/cups_pt_BR.po
 %lang(ru) %{_localedir}/ru/cups_ru.po
 %lang(zh_CN) %{_localedir}/zh_CN/cups_zh_CN.po
+%{_mandir}/man5/client.conf.5*
 
 %files image-lib
 %defattr(644,root,root,755)
